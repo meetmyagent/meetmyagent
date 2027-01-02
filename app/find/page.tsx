@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
+import { isInLaunchArea } from "@/lib/launchArea";
 
 const cityOptions: Record<string, { label: string; tags: string[] }[]> = {
   "Texas": [
@@ -357,6 +358,14 @@ export default function FindPage() {
         return;
       }
       setSubmitting(false);
+      // Outside the launch area: send them to the buyer waitlist instead of an empty results page.
+      const stateLabel = (newAnswers.state?.label || "").replace(" / not sure yet", "").trim();
+      const cityTag = stateLabel === "Other" ? "" : newAnswers.city?.tags?.[0] || "";
+      if (!isInLaunchArea(stateLabel, cityTag)) {
+        const qs = new URLSearchParams({ state: stateLabel, city: cityTag, intent: newAnswers.role?.label || "", session: sid });
+        router.push("/waitlist?" + qs.toString());
+        return;
+      }
       setShowSignup(true);
     }
   }

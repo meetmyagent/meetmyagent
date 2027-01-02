@@ -116,6 +116,7 @@ export default function LandingPage() {
                 ))}
               </div>
               <a href="#join" className="inline-flex items-center gap-2 mt-8 px-6 py-3 rounded-xl bg-[#D85A30] hover:bg-[#993C1D] text-white font-medium text-sm transition-colors">join free as an agent →</a>
+              <a href="/style" className="block mt-4 text-sm text-white/50 hover:text-white transition-colors">or find your agent style in 60 seconds →</a>
             </div>
           </div>
         </div>
